@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Does Your Imposter Syndrome Show Up? | Herizon Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #490839;
+    --magenta: #CB1D85;
+    --orange: #F94500;
+    --pink: #FFA7EC;
+    --gold: #C1A45C;
+    --cream: #F5E6DA;
+    --plum-dark: #2d0422;
+    --plum-mid: #6a1252;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--plum);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(203,29,133,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 90%, rgba(249,69,0,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 60% 40%, rgba(193,164,92,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+  }
+
+  .card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(193,164,92,0.25);
+    border-radius: 24px;
+    padding: 52px 48px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20%; right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .screen {
+    display: none;
+    animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .sunburst-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .sunburst-wrap svg {
+    filter: drop-shadow(0 0 18px rgba(203,29,133,0.4));
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.15;
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 0.03em;
+  }
+
+  .intro-text {
+    font-size: 1rem;
+    color: rgba(245,230,218,0.85);
+    text-align: center;
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(193,164,92,0.5), transparent);
+  }
+  .divider-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 18px 32px;
+    background: linear-gradient(135deg, var(--magenta), #a8156d);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 8px 24px rgba(203,29,133,0.35);
+    text-decoration: none;
+    text-align: center;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(203,29,133,0.5);
+    background: linear-gradient(135deg, #d8239b, var(--magenta));
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .progress-wrap { margin-bottom: 32px; }
+  .progress-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: right;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--magenta), var(--orange));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 8px rgba(203,29,133,0.6);
+  }
+
+  .question-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 28px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(193,164,92,0.2);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+  .option:hover {
+    background: rgba(203,29,133,0.12);
+    border-color: rgba(203,29,133,0.4);
+    transform: translateX(4px);
+  }
+  .option:active { transform: translateX(2px); }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(193,164,92,0.15);
+    border: 1px solid rgba(193,164,92,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0;
+    margin-top: 1px;
+    transition: all 0.25s;
+  }
+  .option:hover .option-letter {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: #fff;
+  }
+
+  .option-text {
+    font-size: 0.96rem;
+    color: rgba(245,230,218,0.88);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .result-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    border: 1px solid rgba(249,69,0,0.4);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .result-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .result-desc {
+    font-size: 0.97rem;
+    color: rgba(245,230,218,0.88);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .cost-block {
+    background: rgba(249,69,0,0.08);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .cost-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .cost-text {
+    font-size: 0.94rem;
+    color: rgba(245,230,218,0.85);
+    line-height: 1.6;
+  }
+
+  .mixed-note {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: rgba(245,230,218,0.6);
+    text-align: center;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border: 1px solid rgba(193,164,92,0.15);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+    display: none;
+  }
+
+  .affirmation-card {
+    background: linear-gradient(145deg, var(--plum-dark) 0%, var(--plum-mid) 100%);
+    border: 1px solid rgba(193,164,92,0.4);
+    border-radius: 20px;
+    padding: 40px 32px 32px;
+    margin: 28px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .affirmation-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(203,29,133,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(193,164,92,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .affirmation-card::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: 15%; right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .affirmation-sunburst {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .affirmation-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 4vw, 1.75rem);
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.45;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .affirmation-text::before {
+    content: '\201C';
+    color: var(--gold);
+    opacity: 0.6;
+    font-size: 3rem;
+    line-height: 0;
+    vertical-align: -0.4em;
+    margin-right: 4px;
+    font-style: normal;
+  }
+  .affirmation-text::after {
+    content: '\201D';
+    color: var(--gold);
+    opacity: 0.6;
+    font-size: 3rem;
+    line-height: 0;
+    vertical-align: -0.4em;
+    margin-left: 4px;
+    font-style: normal;
+  }
+
+  .affirmation-url {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    opacity: 0.7;
+  }
+
+  .next-step {
+    background: rgba(203,29,133,0.08);
+    border: 1px solid rgba(203,29,133,0.2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .next-step-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .next-step-text {
+    font-size: 0.94rem;
+    color: rgba(245,230,218,0.85);
+    line-height: 1.65;
+  }
+
+  .deck-promo {
+    text-align: center;
+    font-size: 0.92rem;
+    color: rgba(245,230,218,0.75);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .deck-promo strong { color: var(--cream); font-weight: 500; }
+
+  .save-block {
+    background: rgba(193,164,92,0.07);
+    border: 1px solid rgba(193,164,92,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .save-block p {
+    font-size: 0.86rem;
+    color: rgba(245,230,218,0.7);
+    line-height: 1.6;
+  }
+  .save-block strong { color: var(--gold); font-weight: 500; }
+
+  .share-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(193,164,92,0.15);
+  }
+  .share-label {
+    font-size: 0.82rem;
+    color: rgba(245,230,218,0.6);
+    font-style: italic;
+  }
+  .share-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(193,164,92,0.25);
+    border-radius: 50px;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .share-btn:hover {
+    background: rgba(193,164,92,0.12);
+    border-color: rgba(193,164,92,0.5);
+    transform: translateY(-1px);
+  }
+  .share-btn svg { flex-shrink: 0; }
+
+  .copy-confirm {
+    font-size: 0.75rem;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .copy-confirm.show { opacity: 1; }
+
+  @media (max-width: 600px) {
+    .card { padding: 36px 24px; }
+    h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <!-- WELCOME SCREEN -->
+    <div class="screen active" id="screen-welcome">
+      <div class="sunburst-wrap">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.6">
+            <line x1="40" y1="2" x2="40" y2="12" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="68" x2="40" y2="78" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="2" y1="40" x2="12" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="40" x2="78" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13.4" y1="13.4" x2="20.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="59.5" y1="59.5" x2="66.6" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="66.6" y1="13.4" x2="59.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20.5" y1="59.5" x2="13.4" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(22.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(67.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(112.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(157.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(202.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(247.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(292.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(337.5 40 40)"/>
+          </g>
+          <circle cx="40" cy="40" r="22" stroke="#C1A45C" stroke-width="1" stroke-opacity="0.4" fill="none"/>
+          <circle cx="40" cy="40" r="16" fill="url(#sunGrad)"/>
+          <path d="M40 26 L42.5 37.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.3)"/>
+          <path d="M40 54 L42.5 42.5 L40 40 L37.5 42.5 Z" fill="rgba(245,230,218,0.15)"/>
+          <path d="M26 40 L37.5 42.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.2)"/>
+          <path d="M54 40 L42.5 37.5 L40 40 L42.5 42.5 Z" fill="rgba(245,230,218,0.15)"/>
+          <circle cx="40" cy="40" r="4" fill="rgba(245,230,218,0.5)"/>
+          <defs>
+            <radialGradient id="sunGrad" cx="40%" cy="35%" r="60%" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#CB1D85"/>
+              <stop offset="55%" stop-color="#490839"/>
+              <stop offset="100%" stop-color="#2d0422"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <p class="tagline">Stop shrinking. Start owning your space.</p>
+      <h1>How Does Your Imposter Syndrome Show Up?</h1>
+
+      <div class="divider"><div class="divider-diamond"></div></div>
+
+      <p class="intro-text">
+        We all carry it — that quiet voice that says you're not quite enough, not quite ready, not quite there yet. But here's the thing: <em>imposter syndrome has a pattern</em>, and yours is the key to unlocking your way through it. This 8-question quiz reveals exactly how yours shows up — so you can start doing something about it.
+      </p>
+
+      <button class="btn-primary" onclick="startQuiz()">Take the Quiz →</button>
+
+      <p style="text-align:center;font-size:0.78rem;color:rgba(245,230,218,0.4);margin-top:16px;letter-spacing:0.06em;">8 questions · 2 minutes · Free</p>
+    </div>
+
+    <!-- QUESTION SCREEN -->
+    <div class="screen" id="screen-question">
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">Question 1 of 8</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:12.5%"></div>
+        </div>
+      </div>
+
+      <span class="question-num" id="q-num">Question 1</span>
+      <p class="question-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div class="screen" id="screen-results">
+      <div class="sunburst-wrap">
+        <svg width="56" height="56" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.6">
+            <line x1="40" y1="2" x2="40" y2="12" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="68" x2="40" y2="78" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="2" y1="40" x2="12" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="68" y1="40" x2="78" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="13.4" y1="13.4" x2="20.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="59.5" y1="59.5" x2="66.6" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="66.6" y1="13.4" x2="59.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20.5" y1="59.5" x2="13.4" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(22.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(67.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(112.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(157.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(202.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(247.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(292.5 40 40)"/>
+            <line x1="40" y1="6" x2="38" y2="14" stroke="#CB1D85" stroke-width="1.5" stroke-linecap="round" transform="rotate(337.5 40 40)"/>
+          </g>
+          <circle cx="40" cy="40" r="22" stroke="#C1A45C" stroke-width="1" stroke-opacity="0.4" fill="none"/>
+          <circle cx="40" cy="40" r="16" fill="url(#sunGrad2)"/>
+          <path d="M40 26 L42.5 37.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.3)"/>
+          <path d="M40 54 L42.5 42.5 L40 40 L37.5 42.5 Z" fill="rgba(245,230,218,0.15)"/>
+          <path d="M26 40 L37.5 42.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.2)"/>
+          <path d="M54 40 L42.5 37.5 L40 40 L42.5 42.5 Z" fill="rgba(245,230,218,0.15)"/>
+          <circle cx="40" cy="40" r="4" fill="rgba(245,230,218,0.5)"/>
+          <defs>
+            <radialGradient id="sunGrad2" cx="40%" cy="35%" r="60%" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#CB1D85"/>
+              <stop offset="55%" stop-color="#490839"/>
+              <stop offset="100%" stop-color="#2d0422"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="result-badge">Your Result</div>
+      <h1 class="result-title" id="result-title"></h1>
+      <p class="result-subtitle" id="result-subtitle"></p>
+
+      <div class="mixed-note" id="mixed-note">
+        You may recognise yourself in more than one of these patterns — that's completely normal. Most women carry a blend. Your dominant pattern is where we start.
+      </div>
+
+      <p class="result-desc" id="result-desc"></p>
+
+      <div class="cost-block">
+        <span class="cost-label">What it's costing you</span>
+        <p class="cost-text" id="result-cost"></p>
+      </div>
+
+      <!-- Affirmation Card -->
+      <div class="affirmation-card">
+        <div class="affirmation-sunburst">
+          <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.7">
+              <line x1="40" y1="2" x2="40" y2="12" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="68" x2="40" y2="78" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="2" y1="40" x2="12" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="68" y1="40" x2="78" y2="40" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="13.4" y1="13.4" x2="20.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="59.5" y1="59.5" x2="66.6" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="66.6" y1="13.4" x2="59.5" y2="20.5" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="20.5" y1="59.5" x2="13.4" y2="66.6" stroke="#C1A45C" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(22.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(67.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(112.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(157.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(202.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(247.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(292.5 40 40)"/>
+              <line x1="40" y1="6" x2="38" y2="14" stroke="#FFA7EC" stroke-width="1.5" stroke-linecap="round" transform="rotate(337.5 40 40)"/>
+            </g>
+            <circle cx="40" cy="40" r="22" stroke="#C1A45C" stroke-width="1" stroke-opacity="0.5" fill="none"/>
+            <circle cx="40" cy="40" r="16" fill="url(#sunGrad3)"/>
+            <path d="M40 26 L42.5 37.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.4)"/>
+            <path d="M40 54 L42.5 42.5 L40 40 L37.5 42.5 Z" fill="rgba(245,230,218,0.2)"/>
+            <path d="M26 40 L37.5 42.5 L40 40 L37.5 37.5 Z" fill="rgba(245,230,218,0.3)"/>
+            <path d="M54 40 L42.5 37.5 L40 40 L42.5 42.5 Z" fill="rgba(245,230,218,0.2)"/>
+            <circle cx="40" cy="40" r="4" fill="rgba(245,230,218,0.6)"/>
+            <defs>
+              <radialGradient id="sunGrad3" cx="40%" cy="35%" r="60%" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#CB1D85"/>
+                <stop offset="55%" stop-color="#490839"/>
+                <stop offset="100%" stop-color="#2d0422"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <p class="affirmation-text" id="affirmation-text"></p>
+        <p class="affirmation-url">Herizon.Space</p>
+      </div>
+
+      <!-- Deck promo -->
+      <p class="deck-promo">
+        This is just one of <strong>48 affirmations</strong> in the EXPAND Confidence Card Deck. Get the full deck plus <strong>The UNSHRINK Method™ Workbook</strong> at the link below.
+      </p>
+
+      <a class="btn-primary" href="https://my.flowlance.com/deborahhartung/expand-confidence-printable-affirmations" target="_blank" rel="noopener">Yes, I'm Ready to UNSHRINK ✦</a>
+
+      <div class="divider" style="margin:28px 0 20px;"><div class="divider-diamond"></div></div>
+
+      <!-- Next Step -->
+      <div class="next-step">
+        <span class="next-step-label">Your next step</span>
+        <p class="next-step-text" id="result-nextstep"></p>
+      </div>
+
+      <!-- Save block -->
+      <div class="save-block">
+        <p>📸 <strong>Save your results</strong> — screenshot this page or use your browser's <strong>Print → Save as PDF</strong> to keep it. You'll want to come back to this.</p>
+      </div>
+
+      <!-- Share -->
+      <div class="share-section">
+        <span class="share-label">Know a woman who needs this?</span>
+        <button class="share-btn" onclick="copyLink()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy Link
+        </button>
+      </div>
+      <p class="copy-confirm" id="copy-confirm">✓ Link copied!</p>
+
+      <p style="text-align:center;font-size:0.75rem;color:rgba(245,230,218,0.3);margin-top:24px;letter-spacing:0.06em;">© Herizon Space by Deborah Hartung · The UNSHRINK Method™</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "You've just been invited to speak at an event in your field. Your gut reaction is...",
+    options: [
+      { letter: "A", text: "Excitement — immediately followed by a mental checklist of everything you'd need to prepare, perfect, and practise before you could say yes.", answer: "A" },
+      { letter: "B", text: "Worry about what everyone in the room will think of you, and whether they'll still like you if it doesn't go perfectly.", answer: "B" },
+      { letter: "C", text: "\"I'll do it... eventually. Let me get a few more things in order first.\" (The event date passes. You never submitted.)", answer: "C" }
+    ]
+  },
+  {
+    text: "Your boss asks for a quick update on a project. You...",
+    options: [
+      { letter: "A", text: "Spend 45 minutes preparing a thorough briefing for what was meant to be a two-minute hallway chat.", answer: "A" },
+      { letter: "B", text: "Soften everything and focus on the positives so they're not disappointed in you.", answer: "B" },
+      { letter: "C", text: "Say \"I'll send that over later\" — and then quietly avoid the conversation for as long as possible.", answer: "C" }
+    ]
+  },
+  {
+    text: "Someone pays you a genuine compliment about your work. You...",
+    options: [
+      { letter: "A", text: "Immediately list three things that could have been better. You can't quite accept it at face value.", answer: "A" },
+      { letter: "B", text: "Deflect or downplay it so the other person doesn't feel uncomfortable or think you're arrogant.", answer: "B" },
+      { letter: "C", text: "Think, \"I just got lucky this time\" — and quietly worry the next project will be the one that exposes you.", answer: "C" }
+    ]
+  },
+  {
+    text: "There's a leadership opportunity you'd be perfect for. But it hasn't been advertised yet. You...",
+    options: [
+      { letter: "A", text: "Start building a portfolio of evidence — once it's watertight, you'll consider putting yourself forward.", answer: "A" },
+      { letter: "B", text: "Hesitate because you don't want to seem presumptuous, or step on anyone's toes.", answer: "B" },
+      { letter: "C", text: "Tell yourself you'll reach out \"when the timing is right\" — and keep finding reasons why now isn't it.", answer: "C" }
+    ]
+  },
+  {
+    text: "It's Sunday night and you're thinking about the week ahead. Your inner monologue sounds most like...",
+    options: [
+      { letter: "A", text: "\"I need to be more prepared. I'll stay up and get everything sorted.\"", answer: "A" },
+      { letter: "B", text: "\"I hope they're not disappointed in me. I really need to deliver this week.\"", answer: "B" },
+      { letter: "C", text: "\"I'll start that big thing on Monday. Properly. This time I mean it.\"", answer: "C" }
+    ]
+  },
+  {
+    text: "You've written a post that you know will help people. But you haven't published it. Why?",
+    options: [
+      { letter: "A", text: "It's not quite polished enough yet. You've rewritten the intro four times.", answer: "A" },
+      { letter: "B", text: "You're worried about what certain people will think — or whether it'll come across the wrong way.", answer: "B" },
+      { letter: "C", text: "It's been sitting in drafts for six weeks. You keep meaning to come back to it.", answer: "C" }
+    ]
+  },
+  {
+    text: "When someone disagrees with your idea in a meeting, your instinct is to...",
+    options: [
+      { letter: "A", text: "Immediately wonder if you've done enough research — and start mentally preparing a more bulletproof version.", answer: "A" },
+      { letter: "B", text: "Back down quickly, agree with them, or water down your position to keep the peace.", answer: "B" },
+      { letter: "C", text: "Go quiet and decide this probably isn't the right time to push the idea forward anyway.", answer: "C" }
+    ]
+  },
+  {
+    text: "Honestly — what's the main reason you haven't made the move you know you need to make?",
+    options: [
+      { letter: "A", text: "I don't feel ready enough yet. There's more I should know, more I should have achieved first.", answer: "A" },
+      { letter: "B", text: "I'm scared of what people will think — or that I'll let someone down.", answer: "B" },
+      { letter: "C", text: "I keep waiting for the perfect moment. But it never quite arrives.", answer: "C" }
+    ]
+  }
+];
+
+const results = {
+  A: {
+    title: "The Perfectionist Shrinker",
+    subtitle: "\"If I get this exactly right, no one will realise I don't belong here.\"",
+    desc: "You are brilliant, thorough, and deeply capable — and you work twice as hard as you need to, because somewhere along the way you started believing that excellence was the price of admission. You over-prepare, over-deliver, and over-explain. You wait until it's perfect before you share your work. And \"perfect\" never quite arrives. The bar rises every time you reach it.",
+    cost: "Opportunities. Visibility. Time. Joy. The world keeps waiting for a version of you that already exists.",
+    affirmation: "I am enough exactly as I am right now. I do not need to earn my place.",
+    nextstep: "The UNSHRINK Method™ was made for you — specifically Step 2, the REAL Talk framework. It helps you examine and dismantle the core belief driving the perfectionism, so you can stop letting \"not ready\" keep you stuck."
+  },
+  B: {
+    title: "The People-Pleaser Shrinker",
+    subtitle: "\"If everyone likes me, I'll be safe and accepted.\"",
+    desc: "You are warm, empathetic, and deeply attuned to the people around you — and somehow, those beautiful qualities have been quietly working against you. You say yes when you mean no. You downplay your achievements so others don't feel uncomfortable. You wait for someone else's validation before you'll fully back yourself. Your worth has become tangled up in other people's approval.",
+    cost: "Your boundaries. Your voice. Your authentic power. Every time you shrink for someone else, you step further away from yourself.",
+    affirmation: "I show up fully and authentically. I do not shrink myself for anyone.",
+    nextstep: "Start with Step 1 of The UNSHRINK Method™ — recognising your triggers and understanding when the pattern kicks in. Then move into Step 2 to reframe the core belief that your worth depends on everyone else's opinion of you."
+  },
+  C: {
+    title: "The Procrastinator Shrinker",
+    subtitle: "\"If I delay, I won't have to face the fear of failure… or success.\"",
+    desc: "You are creative, visionary, and full of ideas that the world genuinely needs — and you've become a master at staying busy with everything except the thing that matters most. You're not lazy. You're afraid. Waiting until you feel \"ready\" is a strategy that keeps you safely out of the arena. Preparation has become a very convincing hiding place.",
+    cost: "Your dreams. Your momentum. Your confidence. The longer you wait, the louder the voice that says you can't.",
+    affirmation: "I back myself. I take up space. I act before I feel ready.",
+    nextstep: "Step 1 of The UNSHRINK Method™ will help you spot and name the avoidance pattern so it loses its power. Then move into Step 3 — the EXPAND framework — to start practising visibility in small, safe ways. Momentum is the cure for waiting."
+  }
+};
+
+let answers = [];
+let currentQ = 0;
+
+function startQuiz() {
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const total = questions.length;
+  const pct = ((currentQ + 1) / total) * 100;
+
+  document.getElementById('progress-label').textContent = `Question ${currentQ + 1} of ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-num').textContent = `Question ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const optionsEl = document.getElementById('q-options');
+  optionsEl.innerHTML = '';
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `
+      <span class="option-letter">${opt.letter}</span>
+      <span class="option-text">${opt.text}</span>
+    `;
+    btn.onclick = () => selectAnswer(opt.answer);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(answer) {
+  answers.push(answer);
+  currentQ++;
+  if (currentQ < questions.length) {
+    const screen = document.getElementById('screen-question');
+    screen.style.opacity = '0';
+    screen.style.transform = 'translateY(10px)';
+    screen.style.transition = 'all 0.2s ease';
+    setTimeout(() => {
+      renderQuestion();
+      screen.style.opacity = '1';
+      screen.style.transform = 'translateY(0)';
+      setTimeout(() => { screen.style.transition = ''; }, 300);
+    }, 200);
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  const counts = { A: 0, B: 0, C: 0 };
+  answers.forEach(a => counts[a]++);
+
+  let dominant = 'A';
+  if (counts.B >= counts.A && counts.B >= counts.C) dominant = 'B';
+  else if (counts.C >= counts.A && counts.C >= counts.B) dominant = 'C';
+
+  const r = results[dominant];
+  const isMixed = Math.max(counts.A, counts.B, counts.C) <= 4;
+
+  document.getElementById('result-title').textContent = r.title;
+  document.getElementById('result-subtitle').textContent = r.subtitle;
+  document.getElementById('result-desc').textContent = r.desc;
+  document.getElementById('result-cost').textContent = r.cost;
+  document.getElementById('affirmation-text').textContent = r.affirmation;
+  document.getElementById('result-nextstep').textContent = r.nextstep;
+
+  if (isMixed) {
+    document.getElementById('mixed-note').style.display = 'block';
+  }
+
+  showScreen('screen-results');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyLink() {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showCopyConfirm());
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopyConfirm();
+  }
+}
+
+function showCopyConfirm() {
+  const el = document.getElementById('copy-confirm');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
